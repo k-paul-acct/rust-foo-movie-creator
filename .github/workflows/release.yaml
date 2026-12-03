@@ -16,6 +16,8 @@ jobs:
         run: |
           if [[ "${{ github.event_name }}" == "push" ]]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
           elif [[ "${{ github.event.pull_request.merged }}" == "true" ]]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
